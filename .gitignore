@@ -1,0 +1,13 @@
+# .gitignore
+venv/
+__pycache__/
+*.pyc
+.cookies/
+cookies_IG_*.json
+profiles/
+accounts.json
+scheduled.json
+session.txt
+uploads/
+*.log
+.DS_Store

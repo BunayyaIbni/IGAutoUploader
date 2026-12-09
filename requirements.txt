@@ -1,0 +1,4 @@
+# requirements.txt — IGAutoUploader (Tahap 1: login + cookie)
+phantomwright
+Pillow
+flask
