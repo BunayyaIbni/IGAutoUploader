@@ -36,9 +36,11 @@ Wrapper tipis Flask di atas `upload.py` (mesin upload yang sudah teruji). Menduk
 | **Windows** | 10/11 (tested) |
 | **Google Chrome** | Terinstal & bisa dibuka manual (bukan Chromium/Edge) |
 | **Python** | **3.14+** — tidak diuji di versi lain |
-| **Git** | Optional, untuk clone repo |
+| **Git** | Optional, untuk clone repo (AI agent akan clone otomatis, lihat bagian **Instalasi lewat AI agent**) |
 | **Akun Instagram** | Sudah login di Chrome pribadi (untuk ambil `sessionid` kalau butuh fallback) |
 
+> **Catatan lokasi:** Aplikasi ini **secara default diinstal di drive `D:`** (`D:\IGAutoUploader`), **bukan** `C:`. Semua path di README & CLI mengikuti konvensi ini. Kalau Anda ingin letak lain, ganti path di perintah manual — prompt AI agent di bawah bisa diedit sesuai kebutuhan.
+>
 > **Catatan:** Phantomwright akan mengunduh Playwright & browser-nya saat `pip install phantomwright` pertama kali. Biarkan selesai.
 
 ---
@@ -69,19 +71,25 @@ flask
 
 ### 2b. Instalasi lewat AI agent (opsional)
 
-Kalau instalasi manual error (atau malas jalankan perintah satu per satu), salin prompt ini ke agen AI/harness apa pun yang bisa menjalankan perintah di komputer Anda — Claude Code, Codex, Hermes, Antigravity, Cursor, dan sejenisnya:
+Kalau instalasi manual error (atau malas jalankan perintah satu per satu), salin prompt ini ke agen AI/harness apa pun yang bisa menjalankan perintah di komputer Anda — Claude Code, Codex, Hermes, Antigravity, Cursor, dan sejenisnya. **AI agent yang akan clone repo**, Anda tidak perlu `git clone` manual.
 
 ```text
-Kerjakan instalasi IGAutoUploader di D:\IGAutoUploader.
-1. Cek versi Python: jalankan `py -3.14 -V` (atau `python -V`). Kalau bukan 3.14+, berhenti dan laporkan — jangan coba install dengan versi lain.
-2. Buat venv: `python -m venv venv` di folder proyek (nama folder harus `venv`, bukan `.venv`). Kalau venv sudah ada, pakai yang ada.
-3. Upgrade pip: `venv\Scripts\python.exe -m pip install --upgrade pip`.
-4. Install: `venv\Scripts\python.exe -m pip install -r requirements.txt`.
-5. Verifikasi: `venv\Scripts\python.exe -c "import flask, phantomwright; print('OK')"`.
-6. Laporkan versi Python, versi paket yang terpasang, dan error lengkap bila ada. Jangan simpan password/cookie/sessionid ke file mana pun, dan jangan jalankan server.py.
+Instalasi IGAutoUploader.
+
+1. Clone repo:
+   git clone https://github.com/BunayyaIbni/IGAutoUploader.git D:\IGAutoUploader
+   (Kalau folder sudah ada, skip clone dan pastikan remote-nya:
+    git -C D:\IGAutoUploader remote -v)
+2. Masuk ke D:\IGAutoUploader. JANGAN pakai folder C:\Users\<user> apapun — proyek ini wajib di D:\.
+3. Cek versi Python: jalankan `py -3.14 -V` (atau `python -V`). Kalau bukan 3.14+, berhenti dan laporkan — jangan coba install dengan versi lain.
+4. Buat venv: `python -m venv venv` di folder proyek (nama folder harus `venv`, bukan `.venv`). Kalau venv sudah ada, pakai yang ada.
+5. Upgrade pip: `venv\Scripts\python.exe -m pip install --upgrade pip`.
+6. Install: `venv\Scripts\python.exe -m pip install -r requirements.txt`.
+7. Verifikasi: `venv\Scripts\python.exe -c "import flask, phantomwright; print('OK')"`.
+8. Laporkan versi Python, versi paket yang terpasang, dan error lengkap bila ada. Jangan simpan password/cookie/sessionid ke file mana pun, dan jangan jalankan server.py.
 ```
 
-Agent akan melakukan langkah yang sama seperti instalasi manual di atas, termasuk membaca error dan memperbaikinya (misalnya mengganti interpreter yang salah). Pastikan agen berjalan di folder `D:\IGAutoUploader`, bukan di workspace default-nya.
+Agent akan melakukan langkah yang sama seperti instalasi manual di atas, termasuk membaca error dan memperbaikinya (misalnya mengganti interpreter yang salah). Pastikan agen bekerja di `D:\IGAutoUploader` (langkah 2), bukan di workspace default-nya.
 
 ---
 
@@ -210,8 +218,7 @@ D:\IGAutoUploader\
 ├── accounts.json          # Daftar akun (id + username) — AUTO GENERATED
 ├── scheduled.json         # Jadwal lokal masa depan — AUTO GENERATED
 ├── profiles/
-│   ├── IG_contoh_akun/   # Profil Chrome persisten per akun
-│   └── IG_contoh_akun/
+│   └── IG_contoh_akun/   # Profil Chrome persisten per akun
 ├── uploads/
 │   └── <job_id>/          # File upload + log.txt per job
 └── venv/                  # Virtual environment (gitignore)
